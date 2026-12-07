@@ -1,0 +1,36 @@
+====================================================================
+JP AI LIPSYNC DESKTOP WINDOWS (.EXE) - PANDUAN PEMBUATAN & DOWNLOAD
+====================================================================
+
+Seluruh kode ekstensi Jp Ai LipSync v4 telah dikonversi menjadi
+aplikasi Desktop Windows mandiri (lengkap dengan penyimpanan API Key
+permanen di PC, ikon .ico Windows, bypass CORS otomatis, dan dialog
+Save As MP4).
+
+ADA 2 CARA MUDAH MENDAPATKAN FILE .EXE-NYA:
+
+--------------------------------------------------------------------
+CARA 1: RAKIT OTOMATIS DI PC ANDA (PALING CEPAT - KLIK 2X FILE .BAT)
+--------------------------------------------------------------------
+1. Ekstrak seluruh isi ZIP ini ke sebuah folder di PC Windows Anda.
+2. Pastikan Node.js LTS sudah terinstal di PC (jika belum, skrip akan
+   membantu memasangkannya atau unduh gratis di https://nodejs.org).
+3. Klik 2x file "BUAT_FILE_EXE.bat".
+4. Tunggu proses selesai (sekitar 2-4 menit tergantung internet).
+5. Folder "dist" akan terbuka otomatis dan berisi 2 file software:
+   - Jp-Ai-LipSync-Setup-1.0.0.exe    (File Installer resmi dengan
+     shortcut Desktop & Start Menu)
+   - Jp-Ai-LipSync-Portable-1.0.0.exe (Versi Portable, langsung klik
+     2x tanpa perlu instal)
+
+--------------------------------------------------------------------
+CARA 2: DOWNLOAD LANGSUNG .EXE MATANG LEWAT GITHUB (TANPA NODE.JS)
+--------------------------------------------------------------------
+Jika Anda tidak ingin menginstal Node.js di PC:
+1. Buat repository baru di akun GitHub Anda (https://github.com/new).
+2. Upload seluruh file & folder hasil ekstrak ZIP ini (termasuk folder
+   .github) ke repository tersebut.
+3. Buka menu tab "Actions" di repository GitHub Anda.
+4. Tunggu tanda centang hijau pada "Build Windows EXE - Jp Ai LipSync"
+   (sekitar 2 menit), klik proses tersebut, lalu klik download pada
+   bagian Artifacts: "Jp-Ai-LipSync-Windows-EXE".

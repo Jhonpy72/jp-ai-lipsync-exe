@@ -1,0 +1,59 @@
+{
+  "name": "jp-ai-lipsync-desktop",
+  "productName": "Jp Ai LipSync",
+  "version": "1.0.0",
+  "description": "Aplikasi Desktop Windows Jp Ai LipSync \u2014 Video to LipSync AI Studio",
+  "main": "main.js",
+  "author": "JP Delta Studio",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:nosign": "electron-builder --win --x64 --config.win.signAndEditExecutable=false"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jpdelta.jpailipsync",
+    "productName": "Jp Ai LipSync",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Jp Ai LipSync",
+      "artifactName": "Jp-Ai-LipSync-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Jp-Ai-LipSync-Portable-${version}.exe"
+    }
+  }
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jp Ai LipSync</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-row">
+        <h1 class="brand-title">Jp Ai LipSync</h1>
+        <div class="header-actions">
+          <button id="btnToggleApiMenu" type="button" class="api-menu-btn" title="Menu Input API Key Manual">
+            <span id="apiDot" class="api-dot unset"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            <span>API Key</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <nav class="nav-tabs">
+          <span class="nav-tab active">Playground</span>
+        </nav>
+        <button id="btnQuickKeyStatus" type="button" class="key-status-link" title="Klik untuk mengatur atau mengganti API Key">
+          Key: Belum diisi
+        </button>
+      </div>
+    </header>
+
+    <!-- MENU INPUT API KEY MANUAL + RIWAYAT MULTI-KEY -->
+    <section id="manualApiMenu" class="api-key-card hidden" aria-label="Menu API Key Manual">
+      <div class="api-card-head">
+        <div class="api-head-title-wrap">
+          <span class="api-card-title">Menu API Key</span>
+          <span id="apiSavedBadge" class="api-badge badge-empty">Belum Tersimpan</span>
+        </div>
+        <button id="btnCloseApiMenu" type="button" class="close-btn" title="Tutup">&times;</button>
+      </div>
+
+      <label for="inputManualApiKey" class="api-input-label">Masukkan API Key secara manual (mendukung simpan lebih dari 1 Key)</label>
+      <div class="api-input-row">
+        <input
+          id="inputManualApiKey"
+          type="password"
+          placeholder="Tempel API Key Anda di sini..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="btnShowHideKey" type="button" class="mini-btn">Lihat</button>
+      </div>
+
+      <!-- Saved Keys Quick Switcher -->
+      <div id="savedKeysSection" class="saved-keys-section hidden">
+        <span class="saved-keys-label">Pilih Cepat API Key Tersimpan:</span>
+        <div id="savedKeysList" class="saved-keys-list"></div>
+      </div>
+
+      <div class="api-card-actions">
+        <button id="btnSaveApiKey" type="button" class="save-key-btn">Simpan &amp; Gunakan API Key</button>
+        <button id="btnClearApiKey" type="button" class="clear-key-btn">Hapus Key Ini</button>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toastBar" class="toast-bar hidden"></div>
+
+    <!-- MAIN PLAYGROUND TWO-COLUMN GRID -->
+    <main class="playground-grid">
+      <!-- LEFT CARD: INPUT -->
+      <section class="studio-card">
+        <div class="card-header">
+          <h2 class="card-title">Input</h2>
+          <button id="btnCompare" type="button" class="compare-link">
+            <span>Compare</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 1. REFERENCE MEDIA -->
+        <div class="field-section">
+          <div class="label-status-row">
+            <label class="section-label no-margin">Reference Media</label>
+            <span id="videoUploadStatus" class="upload-chip hidden"></span>
+          </div>
+
+          <!-- Empty Upload Dropzone -->
+          <div id="videoDropEmpty" class="dashed-upload-zone" role="button" tabindex="0">
+            <div class="upload-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-main-text">Click or drag video file to upload</p>
+            <p class="upload-sub-text">Supports MP4, MOV, WebM (wajah terlihat jelas)</p>
+          </div>
+
+          <!-- Loaded Video Player Box -->
+          <div id="videoLoadedWrap" class="hidden">
+            <div id="videoPlayerStage" class="video-player-stage">
+              <video id="refVideo" class="ref-video-player" controls playsinline></video>
+            </div>
+
+            <div class="pill-actions-row">
+              <button id="btnChangeVideo" type="button" class="action-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>Change</span>
+              </button>
+              <button id="btnDeleteVideo" type="button" class="action-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+
+          <input id="fileVideoInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden" />
+        </div>
+
+        <!-- 2. INITIAL AUDIO -->
+        <div class="field-section">
+          <div class="label-status-row">
+            <label class="section-label no-margin">Initial Audio</label>
+            <span id="audioUploadStatus" class="upload-chip hidden"></span>
+          </div>
+
+          <!-- Empty Upload Dropzone -->
+          <div id="audioDropEmpty" class="dashed-upload-zone compact-upload-zone" role="button" tabindex="0">
+            <div class="upload-icon-circle small">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-main-text">Click or drag audio file to upload</p>
+            <p class="upload-sub-text">Supports MP3, WAV, M4A</p>
+          </div>
+
+          <!-- Loaded Audio Box -->
+          <div id="audioLoadedWrap" class="hidden">
+            <div id="audioDashedBox" class="audio-dashed-outer">
+              <div class="audio-inner-pill">
+                <div class="audio-left">
+                  <span id="audioWaveIcon" class="wave-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span id="audioFileName" class="audio-filename">audio.mp3</span>
+                </div>
+                <button id="btnPlayAudio" type="button" class="audio-play-btn" title="Play / Pause">
+                  <svg id="iconPlayAudio" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <svg id="iconPauseAudio" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                </button>
+              </div>
+              <audio id="initAudio" preload="metadata"></audio>
+            </div>
+
+            <div class="pill-actions-row">
+              <button id="btnChangeAudio" type="button" class="action-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>Change</span>
+              </button>
+              <button id="btnDeleteAudio" type="button" class="action-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+
+            <!-- Smart Audio Duration Trim Helper -->
+            <div id="audioTrimBox" class="audio-trim-box hidden">
+              <label class="trim-check-row">
+                <input id="chkAutoTrimAudio" type="checkbox" checked />
+                <span id="trimLabelText">Potong otomatis durasi audio mengikuti video (hemat saldo API)</span>
+              </label>
+              <div id="trimStartWrap" class="trim-offset-row">
+                <span>Mulai audio dari detik ke:</span>
+                <input id="inputTrimStartSec" type="number" min="0" step="1" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <input id="fileAudioInput" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/*" class="hidden" />
+        </div>
+
+        <!-- 3. VIDEO WIDTH & VIDEO HEIGHT -->
+        <div class="params-grid">
+          <div class="param-field">
+            <label for="paramWidth">Video width</label>
+            <input id="paramWidth" type="number" min="0" max="3840" step="1" value="0" />
+          </div>
+          <div class="param-field">
+            <label for="paramHeight">Video height</label>
+            <input id="paramHeight" type="number" min="0" max="3840" step="1" value="0" />
+          </div>
+        </div>
+        <p class="dim-footnote">* If set to 0, the output will maintain the source video's width.</p>
+
+        <div class="section-divider"></div>
+
+        <!-- 4. OTHER PARAMS -->
+        <div class="other-params-block">
+          <label class="section-label">Other Params</label>
+          <div class="other-params-chips">
+            <button id="btnToggleEnhance" type="button" class="param-chip" title="Klik untuk mengubah video_enhance (0 = Off, 1 = On)">
+              <span id="enhanceChipText">video_enhance: 0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. BOTTOM BUTTONS -->
+        <div class="bottom-actions-grid">
+          <button id="btnResetInputs" type="button" class="reset-btn">
+            Reset to default inputs
+          </button>
+          <button id="btnRun" type="button" class="run-btn">
+            <span id="runBtnLabel">Run</span>
+            <span id="runCostText" class="run-cost-text"></span>
+          </button>
+        </div>
+
+        <div id="progressBarWrap" class="progress-wrap hidden">
+          <span class="spinner"></span>
+          <span id="progressText">Menghubungi server LipSync...</span>
+          <button id="btnCancelJob" type="button" class="cancel-inline-btn">Batalkan</button>
+        </div>
+      </section>
+
+      <!-- RIGHT CARD: OUTPUT -->
+      <section class="studio-card">
+        <div class="card-header">
+          <h2 class="card-title">Output</h2>
+          <div class="segmented-toggle">
+            <span id="btnTabPreview" class="seg-btn active">Preview</span>
+          </div>
+        </div>
+
+        <div class="output-subrow">
+          <span id="outputLabel" class="section-label no-margin">Example 01</span>
+          <button id="btnDownloadMp4" type="button" class="download-pill hidden">⬇ Download MP4</button>
+        </div>
+
+        <!-- Queue Info Box (Amber — Appears when Free-tier server is busy & auto-retrying) -->
+        <div id="queueAlertBox" class="queue-alert-box hidden">
+          <strong id="queueAlertTitle" class="queue-alert-title">Menunggu Slot Antrean Server (Auto-Queue Aktif)</strong>
+          <p id="queueAlertDesc" class="queue-alert-desc"></p>
+        </div>
+
+        <!-- Persistent Error Box -->
+        <div id="errorAlertBox" class="error-alert-box hidden">
+          <strong id="errorAlertTitle" class="error-alert-title">Proses Gagal</strong>
+          <p id="errorAlertDesc" class="error-alert-desc"></p>
+        </div>
+
+        <!-- Preview Pane -->
+        <div id="panePreview">
+          <div class="output-dashed-stage">
+            <div id="outputEmptyPlaceholder" class="output-empty-text">
+              Hasil video LipSync akan tampil di sini setelah proses selesai
+            </div>
+            <video id="outVideo" class="output-video-player hidden" controls playsinline></video>
+
+            <div id="outputOverlay" class="loading-overlay hidden">
+              <div class="pulse-ring"></div>
+              <p id="overlayTitle" class="overlay-title">Memproses LipSync...</p>
+              <p id="overlaySub" class="overlay-sub">Mohon tunggu hingga render selesai</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compare Modal -->
+    <div id="compareModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="card-header">
+          <h3 class="card-title">Compare Input &amp; Output</h3>
+          <button id="btnCloseCompare" type="button" class="close-btn">&times;</button>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <span class="section-label">Input</span>
+            <video id="cmpRef" class="compare-video" controls playsinline></video>
+          </div>
+          <div class="compare-col">
+            <span class="section-label">Output</span>
+            <video id="cmpOut" class="compare-video" controls playsinline></video>
+          </div>
+        </div>
+        <div class="compare-footer">
+          <button id="btnPlayBoth" type="button" class="action-pill">▶ Play Together</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
