@@ -1,0 +1,33 @@
+name: Build Windows EXE - Jp Ai LipSync
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Installer & Portable EXE
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run dist
+
+      - name: Upload Ready-to-Download EXE Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jp-Ai-LipSync-Windows-EXE
+          path: |
+            dist/Jp-Ai-LipSync-*.exe
